@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<title>EnvLab 工作台 · 环境检测数字化工具</title>
+<meta name="description" content="EnvLab 环境检测数字化工作台：交互实验、采样培训、仪器培训、任务清单和工作记录。">
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#172536;--muted:#667789;--line:#e1e8ed;--brand:#087f8c;--brand2:#0e5968;--pale:#e8f5f5;--green:#18845c;--amber:#b66a0b;--shadow:0 8px 30px rgba(22,44,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:#102435;color:#fff;padding:0 24px}.topin{max-width:1200px;margin:auto;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#22a6a1,#087f8c);display:grid;place-items:center;color:#fff;font-size:17px}
+.topmeta{font-size:12px;color:#b6c6d0}.wrap{max-width:1200px;margin:0 auto;padding:28px 22px 60px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--brand);font-weight:800}.welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:6px 0 8px}.welcome p{margin:0;color:var(--muted);max-width:680px}.datebox{color:var(--muted);font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 26px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow)}.stat b{font-size:25px;display:block;line-height:1.2}.stat span{font-size:12px;color:var(--muted)}
+.section{margin-top:28px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.sectionhead h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;min-height:150px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.18s}.tool:hover{transform:translateY(-2px);border-color:#9dc9ca}.tooltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.ico{width:35px;height:35px;border-radius:10px;background:var(--pale);display:grid;place-items:center;font-size:18px}.tag{font-size:10px;color:var(--brand);background:var(--pale);padding:4px 8px;border-radius:20px;font-weight:700}.tool h3{font-size:15px;margin:0 0 5px}.tool p{font-size:12.5px;color:var(--muted);margin:0 0 14px;flex:1}.toolfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--brand);font-weight:700}.star{border:0;background:transparent;color:#9aa9b4;font-size:18px;padding:0 3px}.star.on{color:#d18a19}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.addrow{display:flex;gap:8px;margin-bottom:12px}.addrow input,.search{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fbfdfe;outline:none}.addrow input:focus,.search:focus,textarea:focus{border-color:var(--brand)}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--brand);color:#fff;font-weight:700}.btn:hover{background:var(--brand2)}.btn.secondary{background:#edf3f5;color:#365264}.btn.small{font-size:12px;padding:7px 10px}
+.tasklist{display:flex;flex-direction:column;gap:7px}.task{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;background:#f8fafb;border:1px solid #edf1f3}.task input{accent-color:var(--green);width:16px;height:16px}.task.done .tasktext{text-decoration:line-through;color:#91a0ab}.tasktext{flex:1;font-size:13px;overflow-wrap:anywhere}.del{border:0;background:transparent;color:#9aa7b0;font-size:16px}
+textarea{width:100%;min-height:140px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fbfdfe;outline:none;font-size:13px;line-height:1.6}.notesfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}.status{font-size:11px;color:var(--muted)}
+.searchrow{display:flex;gap:9px;align-items:center;margin-bottom:13px}.search{max-width:360px}.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;color:#536879;padding:6px 10px;border-radius:30px;font-size:11px}.filter.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{font-size:12px;color:#91a0ab;text-align:center;padding:18px 8px}.foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:#8796a2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top{padding:0 14px}.topin{height:58px}.topmeta{display:none}.wrap{padding:22px 13px 42px}.welcome{display:block}.datebox{margin-top:12px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:22px}.sectionhead{align-items:flex-start;flex-direction:column}.searchrow{align-items:stretch;flex-direction:column}.search{max-width:none;width:100%}.addrow{flex-wrap:wrap}.addrow input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="../index.html"><span class="logo">E</span><span>EnvLab <small style="font-weight:500;color:#a9c1c9">/ 工作台</small></span></a><div class="topmeta">环境检测 · 采样 · 仪器 · 质控 · 数字化工具</div><a href="../index.html" style="font-size:12px;color:#c8d7df">返回 EnvLab 首页 ↗</a></div></header>
+<main class="wrap">
+<section class="welcome"><div><div class="eyebrow">ENVIRONMENTAL LAB WORKSPACE</div><h1>把实验室日常工作，放到一个入口</h1><p>从采样培训、仪器操作到交互实验和日常任务。先用现有工具完成工作，再把过程和记录沉淀下来。</p></div><div class="datebox" id="today"></div></section>
+<section class="stats">
+<div class="stat"><b id="taskCount">0</b><span>待办任务</span></div><div class="stat"><b id="doneCount">0</b><span>已完成任务</span></div><div class="stat"><b id="favCount">0</b><span>我的常用工具</span></div><div class="stat"><b id="visitCount">0</b><span>本机使用次数</span></div>
+</section>
+<section class="section"><div class="sectionhead"><h2>常用工作入口</h2><span class="hint">点击即可打开现有系统；星标可加入个人常用</span></div>
+<div class="searchrow"><input class="search" id="search" placeholder="搜索工具，例如：采样、总氮、仪器、培训…"><div class="filters" id="filters"><button class="filter active" data-cat="全部">全部</button><button class="filter" data-cat="采样">采样</button><button class="filter" data-cat="检测">检测</button><button class="filter" data-cat="仪器">仪器</button><button class="filter" data-cat="管理">管理</button></div></div>
+<div class="grid" id="tools"></div>
+</section>
+<section class="section"><div class="sectionhead"><h2>我的工作记录</h2><span class="hint">记录保存在当前浏览器，可导出备份</span></div>
+<div class="split">
+<div class="panel"><div class="sectionhead"><h2 style="font-size:15px">今日任务</h2><span class="hint">勾选完成后自动保存</span></div><form class="addrow" id="taskForm"><input id="taskInput" maxlength="100" placeholder="添加一项今天要完成的工作…" required><button class="btn" type="submit">添加任务</button></form><div class="tasklist" id="taskList"></div></div>
+<div class="panel"><div class="sectionhead"><h2 style="font-size:15px">工作备忘</h2><span class="hint">自动保存</span></div><textarea id="memo" placeholder="记录样品交接、现场异常、仪器状态、质控提醒或待跟进事项…"></textarea><div class="notesfoot"><span class="status" id="memoStatus">尚未输入</span><button class="btn secondary small" id="exportBtn" type="button">导出我的数据</button></div></div>
+</div></section>
+<section class="section"><div class="sectionhead"><h2>继续使用</h2><span class="hint">最近打开的工具会显示在这里</span></div><div class="panel" id="recent"><div class="empty">你还没有打开工具。选择上方任意入口开始使用。</div></div></section>
+<footer class="foot"><span>EnvLab · 环境检测数字化工作台</span><span>当前版本：工作台 V1.0 · 个人任务与备忘采用本机浏览器存储</span></footer>
+</main>
+<script>
+const BASE='../';
+const tools=[
+{id:'sampling',name:'采样上岗培训',cat:'采样',ico:'🧭',tag:'现场采样',desc:'水、土、气、噪声采样流程训练，步骤判断与红线提示。',url:BASE+'EnvLab-采样培训系统/index.html'},
+{id:'instrument',name:'仪器操作培训',cat:'仪器',ico:'🔬',tag:'仪器实训',desc:'仪器操作步骤训练、得分反馈与培训记录。',url:BASE+'EnvLab-培训系统/index.html'},
+{id:'catalog',name:'交互实验总目录',cat:'检测',ico:'🧪',tag:'实验资源',desc:'检索现有交互实验，覆盖采样、检测、仪器、评价与污染控制。',url:BASE+'EnvLab-交互实验集/index.html'},
+{id:'tn',name:'总氮测定实验',cat:'检测',ico:'💧',tag:'HJ 636',desc:'碱性过硫酸钾消解紫外分光光度法交互演练。',url:BASE+'EnvLab-交互实验集/index.html#总氮'},
+{id:'ftir',name:'仪器分析实验',cat:'仪器',ico:'📈',tag:'谱图分析',desc:'进入仪器分析专题目录，查找光谱、色谱等实验。',url:BASE+'EnvLab-交互实验集/index.html#仪器分析'},
+{id:'admin',name:'培训记录管理',cat:'管理',ico:'📋',tag:'管理端',desc:'查看学员培训情况与训练记录；需管理员身份。',url:BASE+'EnvLab-培训系统/admin.html'},
+{id:'sampling-admin',name:'采样培训记录',cat:'管理',ico:'🗂️',tag:'管理端',desc:'查看采样培训记录与学员信息；需管理员身份。',url:BASE+'EnvLab-采样培训系统/admin.html'},
+{id:'training-catalog',name:'课程与训练资源',cat:'采样',ico:'📚',tag:'课程资源',desc:'浏览现有培训课程、操作规程与实训资源。',url:BASE+'EnvLab-培训系统/index.html'}
+];
+const K='envlab_workbench_v1';
+let state=JSON.parse(localStorage.getItem(K)||'{}');
+state.tasks=state.tasks||[];state.favs=state.favs||[];state.recent=state.recent||[];state.visits=state.visits||0;state.memo=state.memo||'';
+const save=()=>localStorage.setItem(K,JSON.stringify(state));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('today').textContent=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
+let activeCat='全部';
+function renderTools(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=tools.filter(t=>(activeCat==='全部'||t.cat===activeCat)&&(!q||(t.name+t.cat+t.desc+t.tag).toLowerCase().includes(q)));
+ document.getElementById('tools').innerHTML=list.map(t=>'<article class="tool"><div class="tooltop"><span class="ico">'+t.ico+'</span><button class="star '+(state.favs.includes(t.id)?'on':'')+'" data-star="'+t.id+'" aria-label="收藏">'+(state.favs.includes(t.id)?'★':'☆')+'</button></div><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="toolfoot"><span class="tag">'+t.tag+'</span><a href="'+t.url+'" data-open="'+t.id+'">打开工具 →</a></div></article>').join('')||'<div class="empty">没有找到匹配工具，请换个关键词。</div>';
+ document.getElementById('favCount').textContent=state.favs.length;
+}
+function renderTasks(){
+ const list=document.getElementById('taskList');
+ list.innerHTML=state.tasks.map((t,i)=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" data-check="'+i+'" '+(t.done?'checked':'')+'><span class="tasktext">'+esc(t.text)+'</span><button class="del" data-del="'+i+'" aria-label="删除">×</button></div>').join('')||'<div class="empty">还没有任务。添加今天要完成的第一件事。</div>';
+ document.getElementById('taskCount').textContent=state.tasks.filter(t=>!t.done).length;
+ document.getElementById('doneCount').textContent=state.tasks.filter(t=>t.done).length;
+}
+function renderRecent(){
+ const box=document.getElementById('recent');
+ box.innerHTML=state.recent.length?'<div class="tasklist">'+state.recent.map(id=>{const t=tools.find(x=>x.id===id);return t?'<a class="task" href="'+t.url+'"><span>'+t.ico+'</span><span class="tasktext">'+t.name+'</span><span style="color:var(--brand);font-size:12px">重新打开 →</span></a>':''}).join('')+'</div>':'<div class="empty">你还没有打开工具。选择上方任意入口开始使用。</div>';
+}
+function renderStats(){document.getElementById('visitCount').textContent=state.visits;}
+document.getElementById('search').addEventListener('input',renderTools);
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderTools();});
+document.getElementById('tools').addEventListener('click',e=>{
+ const star=e.target.closest('[data-star]');if(star){const id=star.dataset.star;state.favs=state.favs.includes(id)?state.favs.filter(x=>x!==id):[...state.favs,id];save();renderTools();return;}
+ const open=e.target.closest('[data-open]');if(open){const id=open.dataset.open;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,5);state.visits++;save();renderRecent();renderStats();}
+});
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('taskInput');const text=input.value.trim();if(!text)return;state.tasks.unshift({text,done:false,created:new Date().toISOString()});input.value='';save();renderTasks();});
+document.getElementById('taskList').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){state.tasks[+e.target.dataset.check].done=e.target.checked;save();renderTasks();}});
+document.getElementById('taskList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;state.tasks.splice(+b.dataset.del,1);save();renderTasks();});
+const memo=document.getElementById('memo');memo.value=state.memo;memo.addEventListener('input',()=>{state.memo=memo.value;save();document.getElementById('memoStatus').textContent='已自动保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});});
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),tasks:state.tasks,memo:state.memo,favorites:state.favs,recent:state.recent},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EnvLab-我的工作记录.json';a.click();URL.revokeObjectURL(a.href);});
+renderTools();renderTasks();renderRecent();renderStats();
+</script>
+</body></html>
