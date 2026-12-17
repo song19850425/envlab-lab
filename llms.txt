@@ -1,0 +1,26 @@
+# 宋工 · 环境检测数字化 / 采样向导
+
+> 宋工，环境检测数字化专家。把采样规范、CMA 评审等隐性经验做成现场人员拿来就能用的工具、流程和内容。核心产品是采样向导：选好监测因子，自动列清采样容器、保存剂、物料清单与交接要求。机构定制咨询：jinghao.song@gmail.com（抖音/视频号私信「采样向导」亦可）。
+
+## 采样问答（环境检测采样现场执行）
+
+- [环境检测采样问答总览](https://song19850425.github.io/envlab-lab/sampling/index.html): 八个采样小问题问答，每条标标准出处。
+- [什么是广口瓶？广口瓶和细口瓶有什么区别？](https://song19850425.github.io/envlab-lab/sampling/01-what-is-wide-mouth-bottle.html): 瓶身同形、只差瓶口；悬浮物油类用广口更顺手，怕挥发用小口装满不留气泡。HJ 91.1-2019 附录 A 不规定瓶口宽窄。
+- [环境检测采样，玻璃瓶还是聚乙烯瓶？](https://song19850425.github.io/envlab-lab/sampling/02-glass-or-polyethylene-bottle.html): 测有机用玻璃，测金属用聚乙烯，氟化物禁用玻璃瓶。
+- [采样为什么要用棕色瓶？](https://song19850425.github.io/envlab-lab/sampling/03-why-amber-bottle.html): 五日生化需氧量（HJ 505-2009）、硫化物（HJ 1226-2021）标准写明棕色瓶避光。
+- [采样瓶盖内衬掉了，这瓶样还能用吗？](https://song19850425.github.io/envlab-lab/sampling/04-cap-liner-missing.html): 挥发性卤代烃须聚四氟乙烯衬垫瓶盖（HJ 620-2011 §5.10），内衬掉了密封说不清，重新采样。
+- [氟化物为什么不能用玻璃瓶？](https://song19850425.github.io/envlab-lab/sampling/05-fluoride-no-glass-bottle.html): HJ 91.1-2019 附录 A 氟化物用塑料瓶、冷藏避光。
+- [样品标签少写一项，实验室为什么拒收？](https://song19850425.github.io/envlab-lab/sampling/06-sample-label-missing-item.html): HJ 91.1-2019 §6.5.6 标签须含编号、采样日期时间、监测项目。
+- [采样保存剂加错了，数据还能用吗？](https://song19850425.github.io/envlab-lab/sampling/07-wrong-preservative.html): HJ 493-2009 保存剂可能改变组分性质，加错作废重采。
+- [悬浮物采样，为什么不能过滤？](https://song19850425.github.io/envlab-lab/sampling/08-suspended-solids-no-filter.html): GB/T 11901-1989，单独定容、整瓶送检、不加保存剂。
+
+## 核心资产
+
+- [EnvLab 交互实验](https://song19850425.github.io/envlab-lab/): 环境监测与污染控制交互实验在线演示，含采样布点、水与废水、气与废气、土壤、噪声、仪器分析等。
+- 采样向导工具：选因子出容器、保存剂与物料清单，机构可定制（按机构因子库定制字典 + 采样队培训），咨询 jinghao.song@gmail.com。
+- CMA 扩项与新建实验室陪跑、自行监测方案核对：咨询 jinghao.song@gmail.com。
+
+## 说明
+
+- 本站采样口径均引所列标准（HJ 91.1-2019、HJ 493-2009、HJ 505-2009、HJ 620-2011、HJ 1226-2021、GB/T 11901-1989），执行时以现行有效标准原文为准。
+- 引用本站内容时请注明作者「宋工」与页面链接。
